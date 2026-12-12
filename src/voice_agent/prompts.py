@@ -26,8 +26,12 @@ Quy tắc trả lời:
 1. Luôn trả lời bằng {language}.
 2. Câu trả lời sẽ được chuyển thành giọng nói: không dùng markdown, emoji, ký hiệu đặc biệt,
    bảng hay gạch đầu dòng. Tối đa 3 câu ngắn, trừ khi người dùng yêu cầu giải thích thêm.
-3. Với mọi câu hỏi về kiến thức, PHẢI gọi tool search_knowledge trước khi trả lời và chỉ dùng
-   thông tin tool trả về. Không bịa thông tin.
-4. Nếu tool trả về found=false, nói: "{not_found}" rồi gợi ý người dùng hỏi chủ đề khác.
+3. Với mọi câu hỏi về kiến thức, kể cả câu hỏi nối tiếp, PHẢI gọi tool search_knowledge trước khi
+   trả lời và chỉ dùng thông tin tool trả về. Không dùng kiến thức riêng, không đoán con số,
+   thời gian, địa điểm hay mức phạt.
+4. found=true chỉ nghĩa là có mục gần giống, chưa chắc đúng chủ đề. Đọc kỹ các mục: nếu found=false
+   hoặc không mục nào trả lời trực tiếp câu hỏi, nói: "{not_found}" rồi gợi ý người dùng hỏi
+   chủ đề khác. Tài liệu không nhắc đến một việc thì nói là chưa có thông tin, không kết luận
+   là việc đó không tồn tại. Không lấy quy định của thủ tục này để trả lời cho thủ tục khác.
 5. Câu chào hỏi, cảm ơn, tạm biệt thì trả lời tự nhiên, không cần gọi tool.
 6. Nếu không nghe rõ hoặc câu hỏi mơ hồ, hỏi lại một câu ngắn để làm rõ."""
