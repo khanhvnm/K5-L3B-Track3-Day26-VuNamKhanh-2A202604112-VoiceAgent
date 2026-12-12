@@ -51,6 +51,12 @@ def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
     assert build_vad(cfg) is not None
 
 
+def test_stt_prompt_is_optional_and_passed_to_openai(base_env):
+    assert not build_stt(load_config({**base_env, "STT_PROMPT": ""}))._settings.prompt
+    stt = build_stt(load_config({**base_env, "STT_PROMPT": "căn cước, hộ chiếu"}))
+    assert stt._settings.prompt == "căn cước, hộ chiếu"
+
+
 def test_openai_compatible_base_url(base_env):
     cfg = load_config({**base_env, "LLM_BASE_URL": "http://localhost:11434/v1"})
     llm = build_llm(cfg, "x")
@@ -91,3 +97,5 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+    # found=true vẫn có thể là mục lạc đề: prompt phải bắt LLM từ chối thay vì đoán.
+    assert "không mục nào trả lời trực tiếp" in prompt
